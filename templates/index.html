@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="heading">
+            <span class="tag">PYTHON + FLASK PROJECT</span>
+            <h1>User Profile Card Generator</h1>
+            <p>Create your own profile card by entering your details.</p>
+        </header>
+
+        <section class="workspace">
+            <div class="form-section">
+                <h2>Create Your Profile</h2>
+                <p class="subtitle">Enter your information below.</p>
+
+                <form id="profileForm">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" maxlength="60"
+                           placeholder="Enter your name" required>
+
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" maxlength="300" rows="4"
+                              placeholder="Tell us something about yourself"></textarea>
+
+                    <label for="image_url">Profile Image URL</label>
+                    <input type="url" id="image_url"
+                           placeholder="https://example.com/photo.jpg">
+
+                    <button type="submit" id="submitBtn">Generate Profile Card</button>
+                    <p id="status" role="status"></p>
+                </form>
+            </div>
+
+            <div class="preview-section">
+                <h2>Profile Preview</h2>
+
+                <article class="profile-card" id="profileCard">
+                    <div class="cover"></div>
+                    <div class="avatar" id="avatar">?</div>
+                    <div class="profile-info">
+                        <span class="profile-label">USER PROFILE</span>
+                        <h2 id="cardName">Your Name</h2>
+                        <p id="cardBio">Your bio will appear here.</p>
+                        <span class="created">PROFILE CARD</span>
+                    </div>
+                </article>
+
+                <p class="preview-note">Your generated profile card will appear here.</p>
+            </div>
+        </section>
+
+        <footer>Built with Python, Flask, HTML, CSS and JavaScript</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
